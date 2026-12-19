@@ -1,0 +1,28 @@
+/* ============================================================
+   cake.css : التورتة (المشهد 6)
+   ============================================================ */
+.cake-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);padding-block:clamp(40px,7vh,72px) clamp(70px,10vh,96px)}
+.wish{text-align:center;position:relative;z-index:3}
+.wish-en{margin:0;font-family:var(--f-script);font-size:clamp(40px,11vw,76px);line-height:1.1;color:var(--gold);text-shadow:0 2px 20px #000a;transition:opacity .6s,translate .6s var(--ease)}
+.wish-ar{margin:.1em 0 0;font-size:clamp(19px,5vw,26px);color:var(--cream);transition:opacity .6s}
+.wish.hide .wish-en,.wish.hide .wish-ar{opacity:0;translate:0 -10px}
+.js .wish{opacity:0;translate:0 14px}
+.wish.in{opacity:1;translate:0 0;transition:opacity 1s ease .2s,translate 1s var(--ease) .2s}
+
+.cake-view{position:relative;width:min(92vw,520px);aspect-ratio:1/1;max-height:54svh;min-height:260px;z-index:2}
+#cakeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 1.6s ease}
+#cakeCanvas.on{opacity:1}
+#cakeCanvas:active{cursor:grabbing}
+.cake-glow{position:absolute;left:50%;top:44%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffb45a55,#ffb45a00 65%);pointer-events:none;z-index:-1;transition:opacity 1s}
+.cake-view.out .cake-glow{opacity:.12}
+.cake-fallback{position:absolute;inset:0;width:100%;height:100%}
+.cake-msg{text-align:center;position:relative;z-index:3;animation:fade 1s both}
+.done-title{margin:0;font-weight:700;font-size:clamp(26px,7vw,42px);color:var(--gold);line-height:1.4;text-shadow:0 2px 16px #000a}
+.done-sub{margin:.2em 0 0;font-size:clamp(17px,4.4vw,22px);color:var(--cream)}
+.cake-actions{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:3;min-height:52px}
+.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* svg fallback flames */
+.fb-flame{transform-box:fill-box;transform-origin:50% 100%;animation:flk .3s ease-in-out infinite alternate;transition:opacity .4s,scale .4s}
+@keyframes flk{from{scale:1 1;rotate:-3deg}to{scale:.9 1.12;rotate:3deg}}
+.cake-fallback.out .fb-flame{opacity:0;scale:.2}

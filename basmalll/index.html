@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيد ميلاد بسبوسه</title>
+<meta name="description" content="كارت عيد ميلاد تفاعلي لبسبوسه: ذكريات، ألبوم صور، جواب، فيديو، وتورتة.">
+<meta name="theme-color" content="#581D32">
+<meta name="robots" content="noindex,nofollow">
+<script>document.documentElement.classList.add('locked')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playpen+Sans+Arabic:wght@400;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/album.css">
+<link rel="stylesheet" href="css/envelope.css">
+<link rel="stylesheet" href="css/cake.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/gate.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- ============ GATE · باسورد ← عد تنازلي ← فتح الهدية (gate.js) ============ -->
+<div id="gate" data-stage="password" aria-label="شاشة الدخول">
+  <div class="g-bg" aria-hidden="true"></div>
+  <canvas class="g-dust" id="gDust" aria-hidden="true"></canvas>
+  <div class="g-frame" aria-hidden="true"></div>
+  <svg class="g-deco" style="left:-8%;bottom:-3%;width:clamp(120px,30vw,230px);--r:-14deg;--sd:-3s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+  <svg class="g-deco" style="right:-10%;top:-4%;width:clamp(120px,32vw,240px);--r:16deg;--sd:-5s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+  <svg class="g-deco" style="right:5%;bottom:7%;width:clamp(48px,11vw,84px);--r:10deg;--sd:-2s" viewBox="0 0 100 100" aria-hidden="true"><use href="#rose"/></svg>
+  <svg class="g-deco" style="left:4%;top:7%;width:clamp(44px,10vw,76px);--r:-12deg;--sd:-4s" viewBox="0 0 100 100" aria-hidden="true"><use href="#rose"/></svg>
+
+  <section class="g-panel" id="gPass" aria-labelledby="gTitle">
+    <div class="g-env glow" id="gEnvP" aria-hidden="true"><div class="e-back"></div><div class="e-letter"><span>&#9829;</span></div><div class="e-pocket"></div><div class="e-flap"></div><div class="e-seal"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c10 0 14 8 24 10 10 2 18 10 14 22 8 10 6 20-2 28 4 12-4 22-16 24-8 10-20 10-28 2-12 2-22-6-22-18-10-8-8-22 0-28-2-12 6-22 18-24C44 8 46 4 50 4Z" fill="url(#wax)"/><circle cx="50" cy="50" r="27" fill="none" stroke="#3a0610" stroke-opacity=".5" stroke-width="2.5"/><path d="M50 68C33 56 28 47 28 40c0-7 5-11 11-11 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 4 11 11 0 7-5 16-22 28Z" fill="#f08a94" fill-opacity=".85"/></svg></div></div>
+    <h1 class="g-title" id="gTitle" dir="rtl">في مفاجأة مستنياكي ❤️</h1>
+    <form class="g-form" id="gForm" autocomplete="off" novalidate>
+      <label class="sr" for="gInput">كلمة المرور</label>
+      <div class="g-field">
+        <input class="g-input" id="gInput" name="gift-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتبي الباسورد" aria-describedby="gErr">
+        <button class="g-eye" id="gEye" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <p class="g-err" id="gErr" role="alert" dir="rtl"></p>
+      <button class="btn btn-gold" id="gSubmit" type="submit" dir="rtl">دخول</button>
+    </form>
+  </section>
+
+  <section class="g-panel" id="gCount" hidden aria-labelledby="gCountTitle">
+    <p class="g-script" lang="en" dir="ltr" aria-hidden="true">Birthday Countdown</p>
+    <h2 class="g-title" id="gCountTitle" dir="rtl">كل ثانية بتقربنا من يومك المميز ❤️</h2>
+    <div class="g-count" role="timer" aria-label="الوقت المتبقي على فتح الهدية">
+      <div class="g-unit"><span class="g-num" id="gD">00</span><span class="g-lbl">Days</span><span class="g-lbl g-lbl-ar">يوم</span></div><div class="g-unit"><span class="g-num" id="gH">00</span><span class="g-lbl">Hours</span><span class="g-lbl g-lbl-ar">ساعة</span></div><div class="g-unit"><span class="g-num" id="gM">00</span><span class="g-lbl">Minutes</span><span class="g-lbl g-lbl-ar">دقيقة</span></div><div class="g-unit"><span class="g-num" id="gS">00</span><span class="g-lbl">Seconds</span><span class="g-lbl g-lbl-ar">ثانية</span></div>
+    </div>
+    <p class="g-date">01 / 01 / 2027<small dir="rtl"><bdi dir="ltr">12:00 AM</bdi> · بتوقيت مصر <bdi dir="ltr">(Africa/Cairo)</bdi></small></p>
+    <p class="g-cairo">الوقت دلوقتي في مصر: <b id="gClock">--:--:--</b></p>
+  </section>
+
+  <section class="g-panel" id="gReveal" hidden aria-labelledby="gRevealTitle">
+    <div class="g-env " id="gEnvR" aria-hidden="true"><div class="e-back"></div><div class="e-letter"><span>&#9829;</span></div><div class="e-pocket"></div><div class="e-flap"></div><div class="e-seal"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c10 0 14 8 24 10 10 2 18 10 14 22 8 10 6 20-2 28 4 12-4 22-16 24-8 10-20 10-28 2-12 2-22-6-22-18-10-8-8-22 0-28-2-12 6-22 18-24C44 8 46 4 50 4Z" fill="url(#wax)"/><circle cx="50" cy="50" r="27" fill="none" stroke="#3a0610" stroke-opacity=".5" stroke-width="2.5"/><path d="M50 68C33 56 28 47 28 40c0-7 5-11 11-11 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 4 11 11 0 7-5 16-22 28Z" fill="#f08a94" fill-opacity=".85"/></svg></div></div>
+    <h2 class="g-reveal-title" id="gRevealTitle" dir="rtl">النهارده يومك.. أخيرًا جه الوقت تفتحي هديتك ❤️</h2>
+    <button class="btn btn-gold g-reveal-btn" id="gOpen" type="button" dir="rtl">افتحي الهدية</button>
+  </section>
+
+  <canvas class="g-confetti" id="gConfetti" aria-hidden="true"></canvas>
+</div>
+<div class="dev-bar" id="devBar" role="group" aria-label="Developer Preview" hidden><span class="dot" aria-hidden="true"></span><span>Developer Preview</span><button type="button" id="devExit">Exit Preview</button></div>
+<noscript><style>#gate,#main{display:none!important}</style><p dir="rtl" style="position:fixed;inset:0;z-index:999;margin:0;display:grid;place-content:center;padding:24px;text-align:center;background:#581D32;color:#F5EBDD;font:20px/1.8 sans-serif">الموقع محتاج JavaScript عشان يشتغل. فعّليه من إعدادات المتصفح وجربي تاني ❤️</p></noscript>
+
+<!-- loading -->
+<div id="loader" role="status" aria-live="polite">
+  <svg class="loader-flower" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+  <p dir="rtl">ثواني والهدية جاهزة</p>
+</div>
+
+<!-- shared SVG parts -->
+<svg class="hid" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="satin" cx="50%" cy="90%" r="95%"><stop offset="0" stop-color="#8f826e"/><stop offset=".5" stop-color="#cbbfa9"/><stop offset="1" stop-color="#eee6d6"/></radialGradient>
+    <radialGradient id="pearl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d8cdb8"/><stop offset="1" stop-color="#8f836c"/></radialGradient>
+    <linearGradient id="pewter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ece8da"/><stop offset=".5" stop-color="#8d8a7b"/><stop offset="1" stop-color="#d3cfbd"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset=".35" stop-color="#8b8b92"/><stop offset=".65" stop-color="#e8e8ec"/><stop offset="1" stop-color="#6c6c73"/></linearGradient>
+    <linearGradient id="brassg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#9a7230"/><stop offset="1" stop-color="#e3c476"/></linearGradient>
+    <radialGradient id="wax" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#d6414f"/><stop offset=".6" stop-color="#8c1626"/><stop offset="1" stop-color="#580a16"/></radialGradient>
+    <radialGradient id="resin" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e9e1d0"/><stop offset="1" stop-color="#b9ae98"/></radialGradient>
+    <symbol id="flower" viewBox="0 0 120 120">
+      <g stroke="#6d614e" stroke-opacity=".5" stroke-width=".8">
+        <g fill="url(#satin)" opacity=".85">
+          <path d="M60 60C36 50 30 22 48 10 62 6 70 24 60 60Z" transform="rotate(30 60 60)"/>
+          <path d="M60 60C36 50 30 22 48 10 62 6 70 24 60 60Z" transform="rotate(90 60 60)"/>
+          <path d="M60 60C36 50 30 22 48 10 62 6 70 24 60 60Z" transform="rotate(150 60 60)"/>
+          <path d="M60 60C36 50 30 22 48 10 62 6 70 24 60 60Z" transform="rotate(210 60 60)"/>
+          <path d="M60 60C36 50 30 22 48 10 62 6 70 24 60 60Z" transform="rotate(270 60 60)"/>
+          <path d="M60 60C36 50 30 22 48 10 62 6 70 24 60 60Z" transform="rotate(330 60 60)"/>
+        </g>
+        <g fill="url(#satin)">
+          <path d="M60 62C30 50 24 14 60 4 96 14 90 50 60 62Z"/>
+          <path d="M60 62C30 50 24 14 60 4 96 14 90 50 60 62Z" transform="rotate(60 60 60)"/>
+          <path d="M60 62C30 50 24 14 60 4 96 14 90 50 60 62Z" transform="rotate(120 60 60)"/>
+          <path d="M60 62C30 50 24 14 60 4 96 14 90 50 60 62Z" transform="rotate(180 60 60)"/>
+          <path d="M60 62C30 50 24 14 60 4 96 14 90 50 60 62Z" transform="rotate(240 60 60)"/>
+          <path d="M60 62C30 50 24 14 60 4 96 14 90 50 60 62Z" transform="rotate(300 60 60)"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round">
+        <path d="M60 54C54 40 54 24 60 10"/><path d="M60 54C54 40 54 24 60 10" transform="rotate(60 60 60)"/><path d="M60 54C54 40 54 24 60 10" transform="rotate(120 60 60)"/><path d="M60 54C54 40 54 24 60 10" transform="rotate(180 60 60)"/><path d="M60 54C54 40 54 24 60 10" transform="rotate(240 60 60)"/><path d="M60 54C54 40 54 24 60 10" transform="rotate(300 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="12" fill="#8c806b" opacity=".5"/>
+      <circle cx="60" cy="60" r="8" fill="url(#pearl)" stroke="#6a5f4b" stroke-opacity=".5" stroke-width=".8"/>
+      <circle cx="50" cy="54" r="4" fill="url(#pearl)"/><circle cx="70" cy="55" r="4" fill="url(#pearl)"/><circle cx="60" cy="71" r="4" fill="url(#pearl)"/>
+    </symbol>
+    <symbol id="rose" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="42" fill="url(#resin)" stroke="#a3977f" stroke-width="1.2"/>
+      <path d="M50 50m-6 0a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0a25 25 0 1 1-50 0a32 32 0 1 1 64 0" fill="none" stroke="#9d9179" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M26 30c8-12 24-16 36-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <circle cx="50" cy="50" r="3" fill="#fff" opacity=".9"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="10"/>
+    </filter>
+  </defs>
+</svg>
+
+<audio id="song" src="assets/audio/song.mp3" loop preload="none"></audio>
+
+<!-- music control -->
+<div class="audio-ui" id="audioUi" role="group" aria-label="التحكم في الأغنية">
+  <button class="audio-btn" id="audioToggle" type="button" aria-pressed="false" aria-label="تشغيل الأغنية">
+    <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></svg></span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <label class="vol"><span class="sr">مستوى صوت الأغنية</span><input id="audioVol" type="range" min="0" max="100" value="80"></label>
+</div>
+
+<nav class="dots" id="dots" aria-label="مشاهد الكارت"></nav>
+
+<main id="main">
+
+<!-- ============ SCENE 1 · OPENING ============ -->
+<section class="scene s-dark hero" id="scene1" data-title="الافتتاحية" aria-label="الافتتاحية">
+  <div class="ribbon rb-maroon" aria-hidden="true"></div>
+  <canvas class="dust" id="dust1" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="stage">
+      <svg class="deco" style="left:3%;top:3%;width:clamp(76px,17vw,136px);--r:-14deg;--sd:-1s" viewBox="0 0 130 60" aria-hidden="true"><path d="M20 30a14 14 0 1 1 0-.1M20 16H108a10 10 0 0 1 0 20H30" fill="none" stroke="url(#silver)" stroke-width="4" stroke-linecap="round"/><path d="M22 22H100" stroke="#fff7" stroke-width="1" fill="none"/></svg>
+      <svg class="deco bird" data-bird style="right:8%;top:3%;width:clamp(60px,13vw,104px);--r:4deg;--fd:.2s" viewBox="0 0 110 70" aria-hidden="true"></svg>
+      <svg class="deco bird" data-bird style="right:26%;top:12%;width:clamp(42px,9vw,72px);--r:-6deg;--fd:.8s;scale:-1 1" viewBox="0 0 110 70" aria-hidden="true"></svg>
+      <svg class="deco bird" data-bird style="right:14%;top:22%;width:clamp(34px,7vw,56px);--r:8deg;--fd:1.3s" viewBox="0 0 110 70" aria-hidden="true"></svg>
+
+      <div class="txt">
+        <h1 class="sr">Happy Birthday Basbousa — عيد ميلاد سعيد يا بسبوسه</h1>
+        <div class="script h1" lang="en" dir="ltr" aria-hidden="true" data-write="Happy"></div>
+        <div class="script h2" lang="en" dir="ltr" aria-hidden="true" data-write="Birthday!"></div>
+        <div class="script h3" lang="en" dir="ltr" aria-hidden="true" data-write="Basbousa"></div>
+        <svg class="deco pre" style="left:3%;top:46%;width:clamp(56px,12vw,96px);--r:-10deg;--d:3s;--sd:-2s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+        <p class="sub" dir="rtl" id="heroSub"></p>
+        <button class="btn btn-cream open" id="openGift" type="button" dir="rtl"><span id="openLabel">افتح الهدية</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+      </div>
+      <svg class="deco" data-p=".05" style="left:-7%;bottom:-4%;width:clamp(120px,28vw,210px);--r:-14deg;--sd:-3s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="deco" data-p=".08" style="right:-9%;bottom:-7%;width:clamp(140px,33vw,250px);--r:14deg;--sd:-5s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 2 · FIRST MEMORY ============ -->
+<section class="scene s-dark" id="scene2" data-title="الذكرى الأولى" aria-label="الذكرى الأولى" style="min-height:min(100svh,880px)">
+  <div class="wrap">
+    <div class="stage mem">
+      <svg class="deco pre" data-p=".06" style="left:-1%;top:2%;width:clamp(100px,26vw,170px);--r:-8deg;--d:.2s;z-index:3" viewBox="0 0 150 200" aria-hidden="true">
+        <g fill="url(#silver)" stroke="#555" stroke-width=".6"><circle cx="40" cy="6" r="5"/><circle cx="45" cy="19" r="5"/><circle cx="50" cy="32" r="5"/><circle cx="55" cy="45" r="5"/><circle cx="60" cy="58" r="5"/></g>
+        <g transform="rotate(9 80 125)">
+          <rect x="18" y="78" width="116" height="78" rx="12" fill="url(#silver)" stroke="#4d4d55"/>
+          <rect x="18" y="78" width="116" height="14" rx="7" fill="#fff5"/>
+          <circle cx="88" cy="120" r="27" fill="#1c1c22" stroke="#9a9aa2" stroke-width="3"/>
+          <circle cx="88" cy="120" r="16" fill="#2c3550"/><circle cx="82" cy="113" r="5" fill="#fff8"/>
+          <rect x="30" y="90" width="22" height="12" rx="3" fill="#dcdce2"/><circle cx="42" cy="134" r="5" fill="#b9b9c1"/>
+        </g>
+      </svg>
+      <svg class="deco pre" data-p=".1" style="right:-4%;top:6%;width:clamp(120px,32vw,210px);--r:12deg;--d:.35s;--sd:-2s;z-index:3" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="deco pre" data-p=".12" style="right:10%;bottom:6%;width:clamp(44px,10vw,72px);--r:8deg;--d:.7s;--sd:-4s;z-index:3" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88C14 58 4 40 4 26 4 12 14 4 27 4c10 0 18 6 23 14C55 10 63 4 73 4c13 0 23 8 23 22 0 14-10 32-46 62Z" fill="#8a1426" stroke="url(#silver)" stroke-width="7" stroke-linejoin="round"/><path d="M24 20q6-8 14-5" stroke="#fff8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+
+      <div class="mem-center">
+        <p class="eyebrow pre" style="--d:.1s" id="memTitle">أول ذكرى</p>
+        <figure class="polaroid-lg pre" id="memPolaroid" style="--d:.2s">
+          <span class="tape" aria-hidden="true"></span>
+          <img id="memImg" alt="" decoding="async" loading="lazy">
+          <figcaption id="memCap" dir="rtl"></figcaption>
+        </figure>
+        <button class="btn btn-cream pre" style="--d:.5s" id="memNext" type="button" data-next dir="rtl"><span>افتح الألبوم</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon rb-olive" aria-hidden="true"></div>
+
+<!-- ============ SCENE 3 · ALBUM ============ -->
+<section class="scene s-denim" id="scene3" data-title="الألبوم" aria-label="ألبوم الصور" style="min-height:min(100svh,900px)">
+  <div class="wrap">
+    <div class="stage album-stage">
+      <svg class="deco pre" data-p=".06" style="left:-2%;top:2%;width:clamp(70px,16vw,110px);--r:-12deg;--d:.2s;z-index:1" viewBox="0 0 140 130" aria-hidden="true">
+        <g transform="rotate(-8 70 70)">
+          <rect x="14" y="52" width="112" height="46" rx="6" fill="url(#brassg)" stroke="#5e4416" stroke-width="2"/>
+          <path d="M20 62H120M20 88H120" stroke="#fff6" stroke-width="2"/>
+          <path d="M88 52C88 18 104 8 120 10M44 52C44 18 28 8 12 10" fill="none" stroke="#5e4416" stroke-width="3"/>
+          <circle cx="26" cy="12" r="9" fill="url(#brassg)" stroke="#5e4416" stroke-width="2"/><circle cx="112" cy="12" r="9" fill="url(#brassg)" stroke="#5e4416" stroke-width="2"/>
+        </g>
+      </svg>
+      <div class="book-wrap">
+        <div class="book" id="book" role="group" aria-roledescription="ألبوم صور" aria-label="ألبوم بسبوسه"></div>
+        <div class="book-ctrl" dir="rtl">
+          <button class="round" id="albPrev" type="button" aria-label="الصفحة اللي قبلها"><svg width="22" height="22" aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow" width="22" height="22"/></svg></button>
+          <span class="counter" id="albCount" aria-live="polite"></span>
+          <button class="round" id="albNext" type="button" aria-label="الصفحة اللي بعدها"><svg width="22" height="22" aria-hidden="true"><use href="#arrow" width="22" height="22"/></svg></button>
+        </div>
+        <button class="btn btn-cream" id="albContinue" type="button" data-next dir="rtl"><span>كمّل للجواب</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon rb-maroon" aria-hidden="true"></div>
+
+<!-- ============ SCENE 4 · LETTER ============ -->
+<section class="scene s-denim" id="scene4" data-title="الجواب" aria-label="الجواب" style="min-height:min(100svh,940px)">
+  <div class="wrap">
+    <div class="stage letter-stage">
+      <svg class="deco pre" data-p=".08" style="right:0;top:3%;width:clamp(70px,16vw,112px);--r:12deg;--d:.4s;z-index:1" viewBox="0 0 100 100" aria-hidden="true"><use href="#rose"/></svg>
+      <div class="env-zone" id="envZone">
+        <div class="env" id="env" data-state="closed">
+          <div class="env-back"></div>
+          <div class="env-peek" aria-hidden="true"></div>
+          <div class="env-pocket" aria-hidden="true"></div>
+          <div class="env-flap" aria-hidden="true"></div>
+          <button class="env-seal" id="envSeal" type="button" aria-label="افتح الجواب">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c10 0 14 8 24 10 10 2 18 10 14 22 8 10 6 20-2 28 4 12-4 22-16 24-8 10-20 10-28 2-12 2-22-6-22-18-10-8-8-22 0-28-2-12 6-22 18-24C44 8 46 4 50 4Z" fill="url(#wax)"/><circle cx="50" cy="50" r="27" fill="none" stroke="#3a0610" stroke-opacity=".5" stroke-width="2.5"/><g fill="none" stroke="#f08a94" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"><circle cx="50" cy="50" r="5"/><path d="M50 40c8-3 14 3 12 10M62 52c2 8-5 14-12 10M48 62c-8 3-14-3-12-10M38 50c-2-8 5-14 12-10"/></g></svg>
+          </button>
+          <p class="env-hint" id="envHint" dir="rtl">دوس على الختم</p>
+        </div>
+        <article class="sheet" id="sheet" aria-label="الجواب" aria-hidden="true">
+          <div class="sheet-paper" dir="rtl">
+            <div id="sheetLines"></div>
+            <p class="sig" id="sheetSig"></p>
+          </div>
+        </article>
+      </div>
+      <button class="btn btn-cream next-after" id="letterNext" type="button" data-next dir="rtl" hidden><span>كمّل للفيديو</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon rb-olive" aria-hidden="true"></div>
+
+<!-- ============ SCENE 5 · TV ============ -->
+<section class="scene s-tv" id="scene5" data-title="التلفزيون" aria-label="فيديو الذكريات" style="min-height:min(100svh,960px)">
+  <div class="wrap">
+    <div class="stage tv-stage">
+      <p class="eyebrow gold" id="tvTitle" dir="rtl">ذكريات متصورة</p>
+      <div class="crt" id="crt">
+        <video id="tv" playsinline preload="none" aria-label="فيديو ذكريات بسبوسه"></video>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="roll" aria-hidden="true"></div>
+        <button class="big-play" id="bigPlay" type="button" aria-label="شغّل الفيديو">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg>
+        </button>
+      </div>
+      <div class="tvbar" dir="ltr">
+        <button class="pbtn" id="play" type="button" aria-label="تشغيل الفيديو">
+          <svg id="icoPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+          <svg id="icoPause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="مكان الفيديو">
+        <span class="time" id="tvTime" aria-hidden="true">0:00</span>
+        <button class="pbtn" id="vmute" type="button" aria-label="كتم صوت الفيديو">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <input id="tvVol" class="tvvol" type="range" min="0" max="100" value="100" aria-label="مستوى صوت الفيديو">
+        <button class="pbtn" id="fs" type="button" aria-label="ملء الشاشة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+      <div class="tv-ch" id="tvCh" role="group" aria-label="اختار الفيديو" dir="rtl"></div>
+      <button class="btn btn-cream" id="tvNext" type="button" data-next dir="rtl"><span>كمّل للتورتة</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 6 · CAKE ============ -->
+<section class="scene s-cake" id="scene6" data-title="التورتة" aria-label="التورتة والأمنية" style="min-height:min(100svh,940px)">
+  <div class="ribbon rb-maroon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="stage cake-stage">
+      <div class="wish" id="wishBox">
+        <p class="wish-en script-text" lang="en" dir="ltr" id="wishEn">Make a Wish, Basbousa</p>
+        <p class="wish-ar" dir="rtl" id="wishAr">اتمني أمنية يا بسبوسه</p>
+      </div>
+      <div class="cake-view" id="cakeView">
+        <canvas id="cakeCanvas" aria-label="تورتة عيد ميلاد ثلاثية الأبعاد بشموع مولعة. اسحب عشان تلفّها." role="img"></canvas>
+        <svg class="cake-fallback" id="cakeFallback" viewBox="0 0 300 300" hidden role="img" aria-label="تورتة عيد ميلاد بشموع مولعة">
+          <ellipse cx="150" cy="268" rx="120" ry="16" fill="#0006"/>
+          <ellipse cx="150" cy="258" rx="118" ry="18" fill="url(#brassg)"/>
+          <rect x="52" y="190" width="196" height="66" rx="10" fill="#f5ebdd"/><path d="M52 200q10 14 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 8 0V190H52Z" fill="#70243D"/>
+          <rect x="88" y="132" width="124" height="60" rx="10" fill="#f5ebdd"/><path d="M88 142q8 12 16 0t16 0 16 0 16 0 16 0 16 0 12 0V132H88Z" fill="#70243D"/>
+          <g id="fbCandles"></g>
+        </svg>
+        <div class="cake-glow" aria-hidden="true"></div>
+      </div>
+      <div class="cake-msg" id="cakeMsg" dir="rtl" aria-live="polite" hidden>
+        <p class="done-title" id="doneTitle"></p>
+        <p class="done-sub" id="doneSub"></p>
+      </div>
+      <div class="cake-actions" dir="rtl">
+        <button class="btn btn-gold" id="blowBtn" type="button" disabled><span id="blowLabel">انفخ الشمع</span></button>
+        <button class="btn btn-cream" id="cakeNext" type="button" data-next hidden><span id="cakeNextLabel">كمّل للختام</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</section>
+
+<!-- ============ SCENE 7 · FINALE ============ -->
+<section class="scene s-finale" id="scene7" data-title="الختام" aria-label="الختام">
+  <div class="ribbon rb-olive" aria-hidden="true"></div>
+  <canvas class="dust" id="dust7" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="stage finale-stage">
+      <svg class="deco" data-p=".06" style="left:-6%;top:6%;width:clamp(110px,26vw,190px);--r:-12deg;--sd:-2s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="deco" data-p=".08" style="right:-8%;bottom:4%;width:clamp(120px,30vw,220px);--r:14deg;--sd:-4s" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+      <div class="finale-copy" dir="rtl">
+        <div class="script gold" lang="en" dir="ltr" aria-hidden="true" id="finScript">Happy Birthday</div>
+        <h2 class="fin-title" id="finTitle"></h2>
+        <div class="fin-lines" id="finLines"></div>
+        <p class="sig big" id="finSig"></p>
+        <button class="btn btn-cream" id="replay" type="button"><span id="replayLabel">شوف الهدية من الأول</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- photo viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عارض الصور" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="اقفل">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="الصورة اللي قبلها"><svg width="26" height="26" aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow" width="26" height="26"/></svg></button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap" dir="rtl"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="الصورة اللي بعدها"><svg width="26" height="26" aria-hidden="true"><use href="#arrow" width="26" height="26"/></svg></button>
+</div>
+
+<script>
+/* لو الـ CSS ما اتحملش (غالبا الصفحة اتفتحت من جوه الـ zip) نعرض تنبيه بدل صفحة بايظة */
+window.addEventListener('load',function(){
+  var ok=getComputedStyle(document.documentElement).getPropertyValue('--burgundy').trim();
+  if(!ok){var d=document.createElement('div');d.dir='rtl';d.style.cssText='position:fixed;inset:0;z-index:999;background:#581D32;color:#F5EBDD;display:grid;place-content:center;padding:24px;text-align:center;font:20px/1.8 sans-serif';
+  d.innerHTML='ملفات التصميم (css و js) ما اتحملتش.<br>فك الضغط عن المجلد كله الأول، وسيب مجلدات css و js و assets جنب index.html، وبعدين افتح index.html.';document.body.appendChild(d);}
+});
+</script>
+<script src="js/content.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/navigation.js" defer></script>
+<script src="js/album.js" defer></script>
+<script src="js/envelope.js" defer></script>
+<script src="js/cake.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/gate.js" defer></script>
+</body>
+</html>

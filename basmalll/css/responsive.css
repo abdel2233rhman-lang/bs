@@ -1,0 +1,56 @@
+/* ============================================================
+   responsive.css : تعديلات مقصودة للموبايل والتابلت والشاشات الكبيرة
+   (التصميم كله مبني بـ clamp و min، وده بس للحالات الخاصة)
+   ============================================================ */
+
+/* موبايل صغير جدا */
+@media (max-width:360px){
+  .audio-ui{padding-right:12px}
+  .vol input{width:64px}
+  .tvbar{gap:2px}
+  .tvvol{width:48px}
+  .btn{padding:.7em 1.3em}
+}
+
+/* شاشات قصيرة (موبايل بالعرض): نخبي نقط التنقل ونقلل الارتفاعات */
+@media (max-height:520px){
+  .dots{display:none}
+  .stage{min-height:0}
+  .cake-view{max-height:60svh}
+}
+
+/* موبايل عادي: الأعمدة بتتحول لعمود واحد والصور كبيرة */
+@media (max-width:520px){
+  .dots button{width:22px}
+  .book{width:min(86vw,360px)}
+  .book::after{right:-7px;width:13px}
+}
+
+/* تابلت */
+@media (min-width:700px){
+  .book{width:420px}
+  .crt{width:360px}
+  .polaroid-lg{width:360px}
+  .env{--w:440px}
+}
+
+/* ديسكتوب وشاشات كبيرة: نكبّر الكتاب والتورتة شوية */
+@media (min-width:1100px){
+  .book{width:460px}
+  .env{--w:500px}
+  .sheet{width:520px}
+  .cake-view{width:600px}
+  .polaroid-lg{width:380px}
+  .crt{width:380px}
+  .tvbar{width:420px}
+}
+@media (min-width:1700px){
+  .stage{width:min(100%,1200px)}
+  .book{width:520px}
+  .cake-view{width:680px}
+}
+
+/* هاتف مع notch */
+@supports (padding:max(0px)){
+  .lightbox{padding-left:max(8px,env(safe-area-inset-left,0px))}
+}

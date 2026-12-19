@@ -1,0 +1,123 @@
+/* ============================================================
+   gate.css : شاشة الدخول، العد التنازلي، لحظة فتح الهدية، وشريط وضع المطور
+   بنفس هوية الموقع (Burgundy / Cream / Gold) وبيستخدم متغيرات main.css
+   ============================================================ */
+
+/* ---------- قفل الموقع لحد ما الباسورد والموعد يتحققوا ---------- */
+html.locked,html.locked body{overflow:hidden;height:100%}
+html.locked #main,html.locked #loader,html.locked #audioUi,html.locked #dots,html.locked #lightbox{display:none!important}
+
+/* ---------- الغلاف العام ---------- */
+#gate{--ew:min(64vw,250px);position:fixed;inset:0;z-index:150;overflow:hidden;display:grid;place-items:center;
+  padding:max(18px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(110% 80% at 50% 28%,var(--wine),var(--burgundy) 52%,#2b1519 100%);
+  transition:opacity .8s var(--ease),visibility .8s;color:var(--cream);font-family:var(--f-ar)}
+#gate.leaving{opacity:0;visibility:hidden;pointer-events:none}
+#gate[hidden]{display:none!important}
+#gate .g-bg,#gate .g-dust,#gate .g-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gate .g-bg{opacity:.5;background:
+  radial-gradient(60% 40% at 15% 85%,#d6b47722,#0000 70%),
+  radial-gradient(50% 40% at 90% 10%,#d6b47722,#0000 70%)}
+#gate .g-confetti{z-index:6}
+.g-deco{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 9px #000a);animation:sway 7s ease-in-out infinite;animation-delay:var(--sd,0s);rotate:var(--r,0deg)}
+.g-frame{position:absolute;inset:max(10px,env(safe-area-inset-top,0px)) 10px 10px 10px;border:1px solid #d6b47755;border-radius:14px;pointer-events:none;
+  box-shadow:inset 0 0 0 4px #0000,inset 0 0 60px #0006}
+.g-frame::before{content:"";position:absolute;inset:5px;border:1px solid #d6b4772e;border-radius:10px}
+
+/* ---------- المراحل ---------- */
+.g-panel{position:relative;z-index:4;width:min(100%,560px);max-height:100%;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,2.6vh,22px);padding:clamp(8px,2vh,18px) 4px;scrollbar-width:none}
+.g-panel::-webkit-scrollbar{display:none}
+.g-panel[hidden]{display:none!important}
+.g-panel.enter{animation:g-in .9s var(--ease) both}
+@keyframes g-in{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+
+.g-title{margin:0;text-wrap:balance;font-weight:700;font-size:clamp(24px,6.6vw,38px);line-height:1.5;color:var(--cream);text-shadow:0 2px 18px #0007}
+.g-title .gold{color:var(--gold)}
+.g-script{font-family:var(--f-script);font-size:clamp(34px,10vw,58px);line-height:1;color:var(--gold);text-shadow:0 2px 18px #0007;margin:0;white-space:nowrap}
+.g-sub{margin:0;font-size:clamp(16px,4.2vw,21px);line-height:1.8;color:#ddd2bd}
+
+/* ---------- الظرف المقفول بختم الشمع ---------- */
+.g-env{position:relative;width:var(--ew);aspect-ratio:1.45/1;flex:none;perspective:900px;animation:g-float 5s ease-in-out infinite;filter:drop-shadow(0 18px 20px #000b)}
+@keyframes g-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.g-env .e-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#e6d8b9,#cdb98f)}
+.g-env .e-letter{position:absolute;left:8%;right:8%;top:8%;bottom:10%;border-radius:3px;background:linear-gradient(#f7f0df,#eadfc6);z-index:2;display:grid;place-items:center;transition:translate 1.2s cubic-bezier(.3,.1,.2,1) .1s,scale 1.2s cubic-bezier(.3,.1,.2,1) .1s;box-shadow:0 1px 3px #0005}
+.g-env .e-letter span{font-size:clamp(11px,2.6vw,15px);color:#6e5a3a;letter-spacing:.04em;opacity:0;transition:opacity .6s ease 1.3s}
+.g-env .e-pocket{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(180deg,#efe3ca,#d6c4a0);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 1px #8a7650}
+.g-env .e-flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:5;transform-origin:50% 0;background:linear-gradient(180deg,#f0e4cb,#d3bf99);clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:visible;transition:transform 1.1s cubic-bezier(.5,.05,.25,1) .55s}
+.g-env .e-seal{position:absolute;z-index:6;left:50%;top:58%;width:23%;aspect-ratio:1;translate:-50% -50%;transition:transform .55s cubic-bezier(.5,-.4,.5,1.4),opacity .5s ease .1s;filter:drop-shadow(0 4px 5px #0009)}
+.g-env .e-seal svg{display:block;width:100%;height:100%}
+.g-env.glow::after{content:"";position:absolute;left:50%;top:58%;width:46%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffd98055,#0000 66%);animation:g-pulse 2.8s ease-in-out infinite;z-index:4;pointer-events:none}
+@keyframes g-pulse{50%{scale:1.35;opacity:.55}}
+
+/* مساحة فوق الظرف عشان الغطا والجواب يطلعوا من غير ما يتقصوا */
+#gReveal{padding-top:calc(var(--ew) / 1.45 * .68)}
+
+/* الظرف وهو بيتفتح (مرحلة reveal) */
+.g-env.is-open .e-seal{transform:scale(1.6) rotate(18deg);opacity:0}
+.g-env.is-open .e-flap{transform:rotateX(180deg);z-index:1}
+.g-env.is-open .e-letter{translate:0 -62%;scale:1.12;z-index:4}
+.g-env.is-open .e-letter span{opacity:1}
+.g-env.is-open{animation:none;translate:0 6%}
+
+/* ---------- الباسورد ---------- */
+.g-form{width:min(100%,340px);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.g-field{position:relative;display:block}
+.g-input{width:100%;height:54px;border-radius:999px;border:1.5px solid #d6b47788;background:#120d0ed9;color:var(--cream);font:600 20px/1 var(--f-hand);text-align:center;letter-spacing:.12em;padding:0 52px;outline:none;transition:border-color .25s,box-shadow .25s;direction:ltr}
+.g-input::placeholder{color:#f5ebdd77;letter-spacing:0;font:400 17px/1 var(--f-ar);direction:rtl}
+.g-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d6b47733}
+.g-input[aria-invalid="true"]{border-color:#e9808f}
+.g-eye{position:absolute;right:8px;top:50%;translate:0 -50%;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--gold);cursor:pointer;display:grid;place-items:center;padding:0}
+.g-eye:hover{background:#d6b47722}
+.g-err{margin:0;min-height:1.7em;font-size:clamp(16px,4vw,19px);line-height:1.7;color:#ffb3bd;opacity:0;translate:0 -4px;transition:opacity .3s,translate .3s}
+.g-err.show{opacity:1;translate:0 0}
+.g-shake{animation:g-shake .5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes g-shake{10%,90%{translate:-2px 0}20%,80%{translate:4px 0}30%,50%,70%{translate:-6px 0}40%,60%{translate:6px 0}}
+
+/* ---------- العد التنازلي ---------- */
+.g-date{margin:0;font:700 clamp(26px,7.4vw,40px)/1 var(--f-hand);letter-spacing:.14em;color:var(--gold);direction:ltr;text-shadow:0 2px 16px #0007}
+.g-date small{display:block;margin-top:.55em;font:400 clamp(14px,3.6vw,17px)/1.4 var(--f-ar);letter-spacing:.04em;color:#ddd2bd}
+.g-count{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.4vw,16px);width:min(100%,520px);direction:ltr}
+.g-unit{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(14px,3.4vh,24px) 4px clamp(10px,2.4vh,16px);border-radius:14px;background:linear-gradient(180deg,#120d0ee6,#2a161cd9);border:1px solid #d6b47766;box-shadow:0 10px 24px #0008,inset 0 1px 0 #f5ebdd22;overflow:hidden}
+.g-unit::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006;box-shadow:0 1px 0 #f5ebdd14}
+.g-num{display:block;font:700 clamp(30px,10vw,54px)/1 var(--f-hand);font-variant-numeric:tabular-nums;color:var(--cream);text-shadow:0 2px 12px #000a;min-width:2ch;text-align:center}
+.g-lbl{font:700 clamp(10px,2.7vw,13px)/1 var(--f-hand);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.g-lbl-ar{font-size:clamp(11px,3vw,14px);color:#ddd2bd;margin-top:-2px}
+.g-cairo{margin:0;font:400 clamp(13px,3.4vw,16px)/1.6 var(--f-ar);color:#ddd2bdcc;direction:rtl}
+.g-cairo b{font-family:var(--f-hand);letter-spacing:.06em;color:var(--cream);font-weight:600;direction:ltr;unicode-bidi:isolate}
+.g-zero .g-num{color:var(--gold)}
+
+/* ---------- لحظة فتح الهدية ---------- */
+.g-reveal-title{margin:0;text-wrap:balance;font-weight:700;font-size:clamp(25px,7vw,40px);line-height:1.6;color:var(--cream);text-shadow:0 2px 18px #0008;opacity:0;translate:0 14px;transition:opacity .9s ease,translate .9s var(--ease)}
+.g-reveal-btn{opacity:0;translate:0 14px;pointer-events:none;transition:opacity .9s ease,translate .9s var(--ease),transform .25s var(--ease),box-shadow .25s,background .25s;font-size:clamp(20px,5.4vw,26px);min-height:58px;padding:.8em 2.2em}
+.g-panel.show-title .g-reveal-title{opacity:1;translate:0 0}
+.g-panel.show-btn .g-reveal-btn{opacity:1;translate:0 0;pointer-events:auto;animation:g-nudge 2.4s ease-in-out 1.2s infinite}
+@keyframes g-nudge{0%,100%{box-shadow:0 0 0 3px #d6b47755,0 8px 24px #0008}50%{box-shadow:0 0 0 9px #d6b47730,0 8px 30px #000a}}
+
+/* ---------- شريط وضع المطور ---------- */
+.dev-bar{position:fixed;z-index:70;top:max(8px,env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:#120d0ed9;border:1px solid #d6b47766;color:var(--cream);font:600 12px/1 var(--f-hand);letter-spacing:.03em;box-shadow:0 4px 14px #0007;direction:ltr;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.88;transition:opacity .25s}
+.dev-bar:hover,.dev-bar:focus-within{opacity:1}
+.dev-bar[hidden]{display:none!important}
+.dev-bar .dot{width:7px;height:7px;border-radius:50%;background:#ffb45a;box-shadow:0 0 8px #ffb45a}
+.dev-bar button{border:0;border-radius:999px;padding:7px 11px;min-height:28px;cursor:pointer;background:#d6b47733;color:var(--gold);font:600 12px/1 var(--f-hand);transition:background .2s}
+.dev-bar button:hover{background:#d6b47766;color:#fff}
+
+/* ---------- موبايل / شاشات قصيرة ---------- */
+@media (max-height:640px){
+  #gate{--ew:min(40vw,170px)}
+  .g-panel{gap:10px}
+  .g-title{font-size:clamp(20px,5vw,28px)}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .g-env{display:none}
+  .g-unit{padding-block:10px 8px}
+}
+@media (max-width:360px){
+  .g-count{gap:6px}
+  .g-unit{border-radius:10px}
+  .dev-bar{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .g-env,.g-deco,.g-panel.show-btn .g-reveal-btn,.g-env.glow::after{animation:none}
+  .g-panel.enter{animation:none}
+  .g-env .e-flap,.g-env .e-letter,.g-env .e-seal,.g-reveal-title,.g-reveal-btn{transition-duration:.01s;transition-delay:0s}
+}
